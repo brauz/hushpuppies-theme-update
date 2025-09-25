@@ -105,9 +105,6 @@
 
         assign size_guide_tabs = size_guide.tabs.value
         assign size_guide_id = 'size-modal-' | append: size_guide.system.id
-
-        # Find In Store
-        assign find_in_store_html = settings.find_in_store_html
     -%}
 
     {%- capture form_dataset -%}
@@ -220,23 +217,21 @@
                     </div>
                 </div>
             {% endif %}
-            {% if find_in_store_html != blank %}
-                {% unless pre_release or product.template_suffix == 'gift-card' %}
-                    <div class="w-full {% unless product.template_suffix == 'gift-card' %}max-w-[calc((100%-1rem)/2)]{% endunless %}">
-                        <button 
-                            type="button"
-                            class="btn btn-primary btn-border btn-m w-full"
-                            data-modal-parent="find-in-store-modal"
-                            data-modal-role="open"
-                            aria-label="Find In Store"
-                        >
-                            <span>Find In Store</span>
-                        </button>
-                    </div>
-                {% endunless %}
-            {% endif %}
+            {% unless pre_release or product.template_suffix == 'gift-card' %}
+                <div class="w-full {% unless product.template_suffix == 'gift-card' %}max-w-[calc((100%-1rem)/2)]{% endunless %}">
+                    {%- render 'brauz-find-in-store' -%}
+                    <button 
+                        type="button"
+                        class="btn btn-primary btn-border btn-m w-full"
+                        aria-label="Find In Store"
+                        onclick="window.Brauz_openDrawerInPDP()"
+                    >
+                        <span>Find In Store</span>
+                    </button>
+                </div>
+            {% endunless %}
             {% unless product.template_suffix == 'gift-card' %}
-                <div class="w-full {% if find_in_store_html != blank and pre_release != true %}max-w-[calc((100%-1rem)/2)]{% endif %}">
+                <div class="w-full {% if pre_release != true %}max-w-[calc((100%-1rem)/2)]{% endif %}">
                     {%- render 'wk-headless-wishlist-button' -%}
                 </div>
             {% endunless %}
